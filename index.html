@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Калькулятор</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+margin-top:50px;
+background:#f2f2f2;
+}
+
+.calculator{
+background:white;
+padding:20px;
+display:inline-block;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+input{
+width:200px;
+height:40px;
+font-size:20px;
+text-align:right;
+margin-bottom:10px;
+}
+
+button{
+width:45px;
+height:45px;
+font-size:18px;
+margin:3px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Мій калькулятор</h1>
+
+<div class="calculator">
+
+<input id="result" type="text" readonly>
+
+<br>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="add('/')">÷</button>
+
+<br>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('*')">×</button>
+
+<br>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="add('-')">−</button>
+
+<br>
+
+<button onclick="add('0')">0</button>
+<button onclick="clearResult()">C</button>
+<button onclick="calculate()">=</button>
+<button onclick="add('+')">+</button>
+
+</div>
+
+<script>
+
+function add(value){
+document.getElementById("result").value += value;
+}
+
+function clearResult(){
+document.getElementById("result").value = "";
+}
+
+function calculate(){
+let result = document.getElementById("result").value;
+document.getElementById("result").value = eval(result);
+}
+
+</script>
+
+</body>
+</html>
